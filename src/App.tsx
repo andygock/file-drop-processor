@@ -19,7 +19,7 @@ const ACCEPTED_FILES = {
 // It receives the filename and its text content.
 // It should return a string or JSX to be displayed in the output.
 // ==================================================================================
-async function processFileContent(filename, content) {
+async function processFileContent(filename: string, content: string) {
   // Simulate an asynchronous operation (e.g., API call, complex computation)
   await new Promise((resolve) => setTimeout(resolve, 500));
 
@@ -30,45 +30,48 @@ async function processFileContent(filename, content) {
 }
 
 function App() {
-  const [files, setFiles] = useState([]);
-  const [processingOrder, setProcessingOrder] = useState([]);
-  const [outputContent, setOutputContent] = useState([]);
+  const [files, setFiles] = useState<File[]>([]);
+  const [processingOrder, setProcessingOrder] = useState<string[]>([]);
+  const [outputContent, setOutputContent] = useState<string[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
 
-  const onDrop = useCallback((acceptedFiles, fileRejections) => {
-    // Handle rejected files with notifications
-    fileRejections.forEach(({ file, errors }) => {
-      errors.forEach((error) => {
-        toast.error(`Error with ${file.name}: ${error.message}`);
+  const onDrop = useCallback(
+    (acceptedFiles: File[], fileRejections: any) => {
+      // Handle rejected files with notifications
+      fileRejections.forEach(({ file, errors }: any) => {
+        errors.forEach((error: any) => {
+          toast.error(`Error with ${file.name}: ${error.message}`);
+        });
       });
-    });
 
-    // Handle accepted files
-    if (acceptedFiles.length > 0) {
-      setFiles((prevFiles) => [...prevFiles, ...acceptedFiles]);
-      setProcessingOrder((prevOrder) => [
-        ...prevOrder,
-        ...acceptedFiles.map((f) => f.name),
-      ]);
-      toast.success(`${acceptedFiles.length} file(s) accepted.`);
-    }
-  }, []);
+      // Handle accepted files
+      if (acceptedFiles.length > 0) {
+        setFiles((prevFiles) => [...prevFiles, ...acceptedFiles]);
+        setProcessingOrder((prevOrder) => [
+          ...prevOrder,
+          ...acceptedFiles.map((f) => f.name),
+        ]);
+        toast.success(`${acceptedFiles.length} file(s) accepted.`);
+      }
+    },
+    []
+  );
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: ACCEPTED_FILES,
   });
 
-  const readFileAsText = (file) => {
-    return new Promise((resolve, reject) => {
+  const readFileAsText = (file: File) => {
+    return new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
+      reader.onload = () => resolve(reader.result as string);
       reader.onerror = (error) => reject(error);
       reader.readAsText(file);
     });
   };
 
-  const removeFileFromQueue = (filename) => {
+  const removeFileFromQueue = (filename: string) => {
     setFiles((prevFiles) => prevFiles.filter((file) => file.name !== filename));
     setProcessingOrder((prevOrder) =>
       prevOrder.filter((name) => name !== filename)
@@ -123,7 +126,7 @@ function App() {
     setIsProcessing(false);
   };
 
-  const moveFile = (index, direction) => {
+  const moveFile = (index: number, direction: number) => {
     const newOrder = [...processingOrder];
     const newIndex = index + direction;
 

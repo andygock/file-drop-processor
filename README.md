@@ -5,7 +5,7 @@ A minimalistic, robust template for a React application that processes text file
 ## Features
 
 - Drag and Drop: Modern file dropzone powered by `react-dropzone`.
-- Configurable File Types: Easily define which file types are accepted in `src/App.jsx`.
+- Configurable File Types: Easily define which file types are accepted in `src/App.tsx`.
 - Sequential Processing: Files are processed one at a time, in a user-defined order.
 - Customizable Order: Users can re-order the processing queue before starting.
 - Robust Error Handling: Notifications for file type rejections and processing errors via `react-toastify`.
@@ -58,9 +58,9 @@ This template is designed to be easily customized.
 
 ### File Type Configuration
 
-Open `src/App.jsx` and modify the `ACCEPTED_FILES` constant to change which file types are allowed. The keys are MIME types and the values are arrays of file extensions.
+Open `src/App.tsx` and modify the `ACCEPTED_FILES` constant to change which file types are allowed. The keys are MIME types and the values are arrays of file extensions.
 
-```javascript
+```typescript
 const ACCEPTED_FILES = {
   'text/plain': ['.txt', '.md', '.log'],
   'application/json': ['.json'],
