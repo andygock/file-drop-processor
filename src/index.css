@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Optional: Add some global base styles for the monochrome theme */
+body {
+  @apply bg-gray-900 text-gray-200;
+}
